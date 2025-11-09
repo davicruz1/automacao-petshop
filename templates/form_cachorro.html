@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+      <h1 class="page-title">{{ titulo }}</h1>
+
+      <!-- Formulário com proteção CSRF -->
+      <form method="POST" action="" enctype="multipart/form-data">
+          {{ form.hidden_tag() }} 
+
+          <div class="form-row">
+            
+            <!-- === Coluna da Esquerda === -->
+            <div class="form-col-half">
+
+              <!-- Seção: Informações Básicas -->
+              <fieldset class="form-section">
+                <legend>Informações Básicas</legend>
+                
+                <div class="mb-3">
+                  {{ form.nome.label(class="form-label") }}
+                  {{ form.nome(class="form-control", placeholder="Nome do pet") }}
+                </div>
+                <div class="mb-3">
+                  {{ form.data_nascimento.label(class="form-label") }}
+                  {{ form.data_nascimento(class="form-control", type="date") }}
+                </div>
+                <div class="mb-3">
+                  {{ form.proprietario.label(class="form-label") }}
+                  {{ form.proprietario(class="form-control", placeholder="Nome do dono") }}
+                </div>
+                <div class="mb-3">
+                  {{ form.genero.label(class="form-label") }}
+                  {{ form.genero(class="form-select") }}
+                </div>
+                <div class="mb-3">
+                  {{ form.classificacao.label(class="form-label") }}
+                  {{ form.classificacao(class="form-control", placeholder="Ex: Porte Pequeno, Raça...") }}
+                </div>
+                <div class="mb-3">
+                  {{ form.grau_energia.label(class="form-label") }}
+                  {{ form.grau_energia(class="form-select") }}
+                </div>
+              </fieldset>
+
+              <!-- Seção: Atividades e Frequência -->
+              <fieldset class="form-section">
+                <legend>Atividades e Frequência</legend>
+                
+                <div class="mb-3">
+                  <label class="form-label">Dias da Semana (para o cronograma)</label>
+                  <div class="form-check-group">
+                    <div class="form-check form-check-inline">
+                      {{ form.freq_segunda(class="form-check-input") }}
+                      {{ form.freq_segunda.label(class="form-check-label") }}
+                    </div>
+                    <div class="form-check form-check-inline">
+                      {{ form.freq_terca(class="form-check-input") }}
+                      {{ form.freq_terca.label(class_ ="form-check-label") }}
+                    </div>
+                    <div class="form-check form-check-inline">
+                      {{ form.freq_quarta(class="form-check-input") }}
+                      {{ form.freq_quarta.label(class_ ="form-check-label") }}
+                    </div>
+                    <div class="form-check form-check-inline">
+                      {{ form.freq_quinta(class="form-check-input") }}
+                      {{ form.freq_quinta.label(class_ ="form-check-label") }}
+                    </div>
+                    <div class="form-check form-check-inline">
+                      {{ form.freq_sexta(class="form-check-input") }}
+                      {{ form.freq_sexta.label(class_ ="form-check-label") }}
+                    </div>
+                    <div class="form-check form-check-inline">
+                      {{ form.freq_sabado(class="form-check-input") }}
+                      {{ form.freq_sabado.label(class_ ="form-check-label") }}
+                    </div>
+                    <div class="form-check form-check-inline">
+                      {{ form.freq_domingo(class="form-check-input") }}
+                      {{ form.freq_domingo.label(class_ ="form-check-label") }}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  {{ form.duracao_passeio.label(class="form-label") }}
+                  {{ form.duracao_passeio(class="form-select") }}
+                </div>
+
+                <div class="mb-3">
+                  {{ form.grupo_passeio.label(class="form-label") }}
+                  {{ form.grupo_passeio(class="form-select") }}
+                </div>
+                
+                <div class="form-check mb-3">
+                  {{ form.passeia_na_praca(class="form-check-input") }}
+                  {{ form.passeia_na_praca.label(class="form-check-label") }}
+                </div>
+              </fieldset>
+
+            </div> <!-- Fim Coluna Esquerda -->
+
+            <!-- === Coluna da Direita === -->
+            <div class="form-col-half">
+
+              <!-- Seção: Comportamento e Características -->
+              <fieldset class="form-section">
+                <legend>Comportamento e Características</legend>
+                
+                <div class="form-check mb-3">
+                  {{ form.castrado(class="form-check-input") }}
+                  {{ form.castrado.label(class="form-check-label") }}
+                </div>
+                <div class="form-check mb-3">
+                  {{ form.reativo_caes(class="form-check-input") }}
+                  {{ form.reativo_caes.label(class="form-check-label") }}
+                </div>
+                <div class="form-check mb-3">
+                  {{ form.reativo_pessoas(class="form-check-input") }}
+                  {{ form.reativo_pessoas.label(class="form-check-label") }}
+                </div>
+                <div class="form-check mb-3">
+                  {{ form.gosta_contato(class="form-check-input") }}
+                  {{ form.gosta_contato.label(class="form-check-label") }}
+                </div>
+                <div class="form-check mb-3">
+                  {{ form.responde_estimulos(class="form-check-input") }}
+                  {{ form.responde_estimulos.label(class="form-check-label") }}
+                </div>
+                <div class="form-check mb-3">
+                  {{ form.enriquecimento_ambiental(class="form-check-input") }}
+                  {{ form.enriquecimento_ambiental.label(class="form-check-label") }}
+                </div>
+
+                <!-- === CAMPO MODIFICADO === -->
+                <!-- O checkbox foi substituído por este campo de texto -->
+                <div class="mb-3">
+                  {{ form.atividade_mental_descricao.label(class="form-label") }}
+                  {{ form.atividade_mental_descricao(class="form-control", rows=3, placeholder="Descreva as atividades mentais...") }}
+                </div>
+
+              </fieldset>
+
+              <!-- Seção: Histórico -->
+              <fieldset class="form-section">
+                <legend>Histórico</legend>
+                <div class="mb-3">
+                  {{ form.restricao_alimentos.label(class="form-label") }}
+                  {{ form.restricao_alimentos(class="form-control", rows=3, placeholder="Alguma alergia ou restrição?") }}
+                </div>
+                <div class="mb-3">
+                  {{ form.presencas.label(class="form-label") }}
+                  {{ form.presencas(class="form-control", rows=3, placeholder="Ex: 20/10 - ok, 22/10 - faltou...") }}
+                </div>
+              </fieldset>
+
+              <!-- Seção: Foto do Pet -->
+              <fieldset class="form-section">
+                <legend>Foto do Pet</legend>
+                
+                <!-- Mostra a foto atual ao Editar -->
+                {% if cachorro and cachorro.foto_perfil %}
+                  <div class="mb-3">
+                    <label class="form-label">Foto Atual:</label><br>
+                    <img src="{{ url_for('static', filename='uploads/' + (cachorro.foto_perfil or 'default_pet.png')) }}" 
+                         alt="Foto de {{ cachorro.nome }}" 
+                         style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--verde-liberta);">
+                  </div>
+                {% endif %}
+
+                <div class="mb-3">
+                  {{ form.foto.label(class="form-label") }}
+                  {{ form.foto(class="form-control") }}
+                </div>
+              </fieldset>
+
+            </div> <!-- Fim Coluna Direita -->
+
+          </div> <!-- Fim .form-row -->
+
+          <!-- Botões de Ação -->
+          <div class="form-actions">
+            {{ form.submit(class="btn-custom-verde") }}
+            <a href="{{ url_for('index') }}" class="btn-secondary">Cancelar</a>
+          </div>
+      </form>
+{% endblock %}

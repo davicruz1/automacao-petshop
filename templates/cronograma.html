@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Cronograma Semanal{% endblock %}
+
+{% block content %}
+      <h1 class="page-title">Cronograma Semanal</h1>
+      
+      <div class="cronograma-container">
+        
+        <!-- Loop para cada dia da semana que enviamos do app.py -->
+        {% for dia, info in cronograma.items() %}
+        
+        <div class="dia-coluna">
+          <h2>{{ info.nome_exibido }}</h2>
+          
+          <!-- Seção de Passeios -->
+          <div class="categoria-bloco">
+            <h3>Passeios</h3>
+            <ul class="pet-list">
+              {% if info.categorias.passeio_alta_praca %}
+                <li class="categoria-titulo">Energia Alta (Praça)</li>
+                {% for cao in info.categorias.passeio_alta_praca %}
+                  <li>{{ cao.nome }}</li>
+                {% endfor %}
+              {% endif %}
+              
+              {% if info.categorias.passeio_alta_rua %}
+                <li class="categoria-titulo">Energia Alta (Rua)</li>
+                {% for cao in info.categorias.passeio_alta_rua %}
+                  <li>{{ cao.nome }}</li>
+                {% endfor %}
+              {% endif %}
+
+              {% if info.categorias.passeio_media_praca %}
+                <li class="categoria-titulo">Energia Média (Praça)</li>
+                {% for cao in info.categorias.passeio_media_praca %}
+                  <li>{{ cao.nome }}</li>
+                {% endfor %}
+              {% endif %}
+
+              {% if info.categorias.passeio_media_rua %}
+                <li class="categoria-titulo">Energia Média (Rua)</li>
+                {% for cao in info.categorias.passeio_media_rua %}
+                  <li>{{ cao.nome }}</li>
+                {% endfor %}
+              {% endif %}
+
+              {% if info.categorias.passeio_baixa_praca %}
+                <li class="categoria-titulo">Energia Baixa (Praça)</li>
+                {% for cao in info.categorias.passeio_baixa_praca %}
+                  <li>{{ cao.nome }}</li>
+                {% endfor %}
+              {% endif %}
+
+              {% if info.categorias.passeio_baixa_rua %}
+                <li class="categoria-titulo">Energia Baixa (Rua)</li>
+                {% for cao in info.categorias.passeio_baixa_rua %}
+                  <li>{{ cao.nome }}</li>
+                {% endfor %}
+              {% endif %}
+
+              {% if not info.categorias.passeio_alta_praca and not info.categorias.passeio_alta_rua and not info.categorias.passeio_media_praca and not info.categorias.passeio_media_rua and not info.categorias.passeio_baixa_praca and not info.categorias.passeio_baixa_rua %}
+                <li class="vazio">Nenhum passeio agendado.</li>
+              {% endif %}
+            </ul>
+          </div>
+          
+          <!-- Seção de Atividade Mental -->
+          <div class="categoria-bloco">
+            <h3>Atividade Mental</h3>
+            <ul class="pet-list">
+              {% for cao in info.categorias.atividade_mental %}
+                <li>{{ cao.nome }}</li>
+              {% else %}
+                <li class="vazio">Nenhuma atividade.</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <!-- Seção de Enriquecimento Ambiental -->
+          <div class="categoria-bloco">
+            <h3>Enriquecimento Ambiental</h3>
+            <ul class="pet-list">
+              {% for cao in info.categorias.enriquecimento_ambiental %}
+                <li>{{ cao.nome }}</li>
+              {% else %}
+                <li class="vazio">Nenhuma atividade.</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+        </div>
+        {% endfor %}
+      </div>
+{% endblock %}
